@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#eaf7ff">
+    <title>Computing Lab | Little Learners</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <svg class="svg-library" aria-hidden="true" focusable="false">
+      <symbol id="monitor-art" viewBox="0 0 220 180">
+        <ellipse cx="110" cy="164" rx="76" ry="10" fill="#b9c9dc"/>
+        <rect x="33" y="12" width="154" height="112" rx="14" fill="#354660"/>
+        <rect x="40" y="19" width="140" height="98" rx="9" fill="#16243d"/>
+        <path d="M47 98c23-30 47-3 72-33 20-23 39-12 58-26v71H47z" fill="#37c7f7"/>
+        <path d="M47 98c25-25 46-9 68-22 25-16 38-7 62-19v60H47z" fill="#72d8ff"/>
+        <rect x="99" y="124" width="22" height="20" rx="3" fill="#657b9b"/>
+        <path d="M78 153h64l12 10H66z" fill="#526987"/>
+      </symbol>
+      <symbol id="keyboard-art" viewBox="0 0 240 100">
+        <ellipse cx="120" cy="84" rx="108" ry="9" fill="#bdcada"/>
+        <path d="M18 22Q20 14 29 14h182q9 0 11 8l12 49q2 8-7 8H13q-9 0-7-8z" fill="#34445f"/>
+        <path d="M25 25h190l9 37H16z" fill="#506684"/>
+        <g fill="#fa53a1">
+          <rect x="31" y="29" width="17" height="10" rx="2"/><rect x="51" y="29" width="17" height="10" rx="2"/><rect x="71" y="29" width="17" height="10" rx="2"/><rect x="91" y="29" width="17" height="10" rx="2"/><rect x="111" y="29" width="17" height="10" rx="2"/><rect x="131" y="29" width="17" height="10" rx="2"/><rect x="151" y="29" width="17" height="10" rx="2"/><rect x="171" y="29" width="17" height="10" rx="2"/><rect x="191" y="29" width="14" height="10" rx="2"/>
+        </g>
+        <g fill="#25d7bc">
+          <rect x="28" y="43" width="20" height="10" rx="2"/><rect x="51" y="43" width="20" height="10" rx="2"/><rect x="74" y="43" width="20" height="10" rx="2"/><rect x="97" y="43" width="20" height="10" rx="2"/><rect x="120" y="43" width="20" height="10" rx="2"/><rect x="143" y="43" width="20" height="10" rx="2"/><rect x="166" y="43" width="20" height="10" rx="2"/><rect x="189" y="43" width="16" height="10" rx="2"/>
+          <rect x="25" y="57" width="24" height="9" rx="2"/><rect x="52" y="57" width="24" height="9" rx="2"/><rect x="79" y="57" width="74" height="9" rx="3"/><rect x="156" y="57" width="24" height="9" rx="2"/><rect x="183" y="57" width="22" height="9" rx="2"/>
+        </g>
+      </symbol>
+      <symbol id="mouse-art" viewBox="0 0 110 150">
+        <ellipse cx="55" cy="130" rx="37" ry="8" fill="#bdcada"/>
+        <path d="M55 15c-25 0-41 19-41 46v27c0 29 18 47 41 47s41-18 41-47V61c0-27-16-46-41-46z" fill="#eaf1f8" stroke="#bcc9db" stroke-width="5"/>
+        <path d="M55 18v41" stroke="#a9b9ce" stroke-width="4"/>
+        <rect x="49" y="31" width="12" height="27" rx="6" fill="#ff5884"/>
+        <circle cx="40" cy="101" r="4" fill="#91a5bd"/><circle cx="70" cy="101" r="4" fill="#91a5bd"/>
+        <path d="M47 111q8 8 16 0" fill="none" stroke="#91a5bd" stroke-width="3" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="tower-art" viewBox="0 0 150 190">
+        <ellipse cx="75" cy="178" rx="64" ry="8" fill="#b9c9dc"/>
+        <path d="M33 12h83q10 0 10 11v144H24V22q0-10 9-10z" fill="#435574"/>
+        <path d="M38 20h70v105H38z" fill="#263750"/>
+        <g fill="#536782"><rect x="44" y="29" width="58" height="16" rx="4"/><rect x="44" y="51" width="58" height="16" rx="4"/><rect x="44" y="73" width="58" height="16" rx="4"/><rect x="44" y="95" width="58" height="16" rx="4"/></g>
+        <circle cx="70" cy="143" r="8" fill="#53e89b"/><circle cx="70" cy="143" r="4" fill="#d5ffe8"/>
+        <rect x="62" y="158" width="17" height="6" rx="3" fill="#9baac0"/>
+      </symbol>
+      <symbol id="tablet-art" viewBox="0 0 160 190">
+        <ellipse cx="80" cy="178" rx="61" ry="8" fill="#c7a8a1"/>
+        <rect x="28" y="10" width="104" height="157" rx="15" fill="#efb2c4"/>
+        <rect x="35" y="19" width="90" height="137" rx="9" fill="#fed8e5"/>
+        <circle cx="80" cy="163" r="3" fill="#ca849b"/>
+        <path d="M38 105q38-46 84-12v63H38z" fill="#abdafa"/>
+        <path d="M38 110q43-25 84 1v45H38z" fill="#c7e9ff"/>
+      </symbol>
+    </svg>
+
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand-mark" href="#dashboard" aria-label="Little Learners home">✦<span>LAB</span></a>
+      <div class="sidebar-rule"></div>
+      <nav class="grade-nav" aria-label="Grades">
+        <button class="grade-button active" aria-label="Grade 1">1<i></i></button>
+        <button class="grade-button" aria-label="Grade 2">2<i></i></button>
+        <button class="grade-button" aria-label="Grade 3">3<i></i></button>
+        <button class="grade-button" aria-label="Grade 4">4<i></i></button>
+        <button class="grade-button" aria-label="Grade 5">5<i></i></button>
+        <button class="grade-button" aria-label="Grade 6">6<i></i></button>
+        <button class="grade-button" aria-label="Grade 7">7<i></i></button>
+        <button class="grade-button" aria-label="Grade 8">8<i></i></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="side-icon" aria-label="Settings">⚙</button>
+        <button class="side-icon" aria-label="Open in new window">↗</button>
+        <button class="side-icon logout" aria-label="Sign out">⇥</button>
+      </div>
+    </aside>
+
+    <main>
+      <section class="dashboard page-view" id="dashboard" aria-label="Computing Lab dashboard">
+        <div class="doodle doodle-book" aria-hidden="true">▱</div>
+        <div class="doodle doodle-cloud" aria-hidden="true">☁</div>
+        <div class="doodle doodle-sparkle sparkle-one" aria-hidden="true">＋</div>
+        <div class="doodle doodle-sparkle sparkle-two" aria-hidden="true">×</div>
+        <div class="doodle doodle-pencil" aria-hidden="true">✎</div>
+        <header class="hero">
+          <div class="eyebrow"><span>• ✦</span> GRADE 1 · DISCOVERING DIGITAL WONDERS</div>
+          <h1>Computing <span>Lab</span></h1>
+          <p>48 of 48 Grade 1 labs are interactive now. Each lab is a hands-on simulation built to make<br class="desktop-break"> computing concepts click.</p>
+          <div class="stats" aria-label="Lab statistics">
+            <div><strong>48</strong><small>LIVE NOW</small></div>
+            <div><strong>48</strong><small>TOTAL LABS</small></div>
+            <div><strong>1</strong><small>GRADE</small></div>
+          </div>
+        </header>
+
+        <section class="course-grid" aria-label="Grade 1 labs">
+          <button class="course-card" data-open-lab>
+            <span class="card-art art-computer">
+              <svg class="tower" role="img" aria-label="Desktop computer tower"><use href="#tower-art"></use></svg>
+              <svg class="monitor" role="img" aria-label="Computer monitor"><use href="#monitor-art"></use></svg>
+            </span>
+            <span class="card-icon">▣</span>
+            <span class="card-title">Computer Basics</span>
+            <span class="card-caption">Find the screen, keyboard and mouse.</span>
+          </button>
+          <button class="course-card">
+            <span class="card-art art-abacus"><span class="abacus-emoji">🧮</span><span class="number-badge">3D</span></span>
+            <span class="card-icon">▦</span>
+            <span class="card-title">Abacus Master</span>
+            <span class="card-caption">Slide the beads - count the ancient mathematicians!</span>
+          </button>
+          <button class="course-card">
+            <span class="card-art art-tablet"><svg role="img" aria-label="Colorful tablet"><use href="#tablet-art"></use></svg><span class="hand-shape"></span></span>
+            <span class="card-icon">▯</span>
+            <span class="card-title">My First Gadget Friend</span>
+            <span class="card-caption">Wash hands, hold tablet and put it back safely.</span>
+          </button>
+          <button class="course-card">
+            <span class="card-art art-paint"><span class="paint-board">🚘</span><span class="paint-tray">🎨</span></span>
+            <span class="card-icon">✎</span>
+            <span class="card-title">What is Software?</span>
+            <span class="card-caption">Pick a toy, pick a color and paint your picture.</span>
+          </button>
+          <button class="course-card">
+            <span class="card-art art-detective"><span>🕵️</span></span>
+            <span class="card-icon">⌕</span>
+            <span class="card-title">Discovering Commands</span>
+            <span class="card-caption">Pick the big command chips and help the turtle move.</span>
+          </button>
+          <button class="course-card">
+            <span class="card-art art-phone"><span>📱</span><span class="gear">⚙️</span></span>
+            <span class="card-icon">⚙</span>
+            <span class="card-title">Gadget Caretaker</span>
+            <span class="card-caption">Look after your device - keep it healthy and safe.</span>
+          </button>
+          <button class="course-card">
+            <span class="card-art art-robot"><span>🤖</span><span>🖥️</span></span>
+            <span class="card-icon">⚙</span>
+            <span class="card-title">Computing in Everyday Play</span>
+            <span class="card-caption">Wire up the logic gates - make the circuit think.</span>
+          </button>
+          <button class="course-card">
+            <span class="card-art art-babbage"><span>🧑🏻‍🏫</span><span>⚙️</span></span>
+            <span class="card-icon">⚙</span>
+            <span class="card-title">Charles Babbage</span>
+            <span class="card-caption">Assemble the cogs - fire up the Difference Engine.</span>
+          </button>
+          <button class="course-card">
+            <span class="card-art art-binary"><span>🔢</span></span>
+            <span class="card-icon">01</span>
+            <span class="card-title">The Binary Detective</span>
+            <span class="card-caption">Explore how computers count with ones and zeros.</span>
+          </button>
+          <button class="course-card">
+            <span class="card-art art-pixels"><span>🧩</span></span>
+            <span class="card-icon">▦</span>
+            <span class="card-title">Pixel Art Studio</span>
+            <span class="card-caption">Make colorful pictures one pixel at a time.</span>
+          </button>
+          <button class="course-card">
+            <span class="card-art art-phone"><span>📲</span></span>
+            <span class="card-icon">▯</span>
+            <span class="card-title">Phone Smart</span>
+            <span class="card-caption">Learn the parts of a smart device.</span>
+          </button>
+          <button class="course-card">
+            <span class="card-art art-internet"><span>🌐</span></span>
+            <span class="card-icon">◎</span>
+            <span class="card-title">Meet the Internet</span>
+            <span class="card-caption">Discover how computers connect around the world.</span>
+          </button>
+        </section>
+      </section>
+
+      <section class="lesson-intro page-view" id="lesson-intro" hidden aria-labelledby="intro-title">
+        <div class="intro-wash"></div>
+        <div class="intro-art" aria-hidden="true">
+          <svg class="intro-tower"><use href="#tower-art"></use></svg>
+          <svg class="intro-monitor"><use href="#monitor-art"></use></svg>
+          <svg class="intro-keyboard"><use href="#keyboard-art"></use></svg>
+          <svg class="intro-mouse"><use href="#mouse-art"></use></svg>
+          <span class="password-card">🔒<small>••••</small></span>
+        </div>
+        <div class="intro-copy">
+          <div class="compass" aria-hidden="true">🧭</div>
+          <h1 id="intro-title">Computer Basics</h1>
+          <p>Find the screen, keyboard and mouse.</p>
+          <button class="primary-button" id="start-game">Start the lab <span aria-hidden="true">→</span></button>
+          <button class="text-button" data-show-dashboard>← Back to all labs</button>
+        </div>
+      </section>
+
+      <section class="game page-view" id="game" hidden aria-label="Computer Basics interactive lab">
+        <header class="game-header">
+          <div class="game-brand"><span>🎨</span> Computer Basics</div>
+          <div class="game-metrics">
+            <div class="metric"><span class="metric-icon">◷</span><span><small>TIME</small><strong id="timer">05:00</strong></span></div>
+            <div class="metric"><span class="metric-icon star-icon">★</span><span><small>SCORE</small><strong id="score">100</strong></span></div>
+          </div>
+          <div class="game-tools">
+            <button class="tool-button" id="sound-toggle" aria-label="Toggle sound" aria-pressed="false">◖))</button>
+            <button class="tool-button" id="restart-game" aria-label="Restart lab">↻</button>
+            <button class="tool-button" id="fullscreen-toggle" aria-label="Toggle full screen">⛶</button>
+            <button class="tool-button help-button" id="help-toggle" aria-label="Show help">?</button>
+          </div>
+        </header>
+        <div class="game-content">
+          <div class="step-dots" aria-label="Activity progress">
+            <span class="dot active"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+          <div class="instruction-card" aria-live="polite">
+            <strong id="step-title">Step 1: Tap hidden computer parts!</strong>
+            <span id="step-hint">(Hint: Find Monitor, Keyboard, and Mouse!)</span>
+          </div>
+          <div class="game-stage" id="game-stage">
+            <div class="desk"></div>
+            <button class="hardware hardware-monitor" data-part="monitor" aria-label="Find the monitor">
+              <svg><use href="#monitor-art"></use></svg>
+              <span class="target-check">✓</span>
+            </button>
+            <button class="hardware hardware-mouse" data-part="mouse" aria-label="Find the mouse">
+              <svg><use href="#mouse-art"></use></svg>
+              <span class="target-check">✓</span>
+            </button>
+            <button class="hardware hardware-keyboard" data-part="keyboard" aria-label="Find the keyboard">
+              <svg><use href="#keyboard-art"></use></svg>
+              <span class="target-check">✓</span>
+            </button>
+            <button class="drop-spot spot-monitor" data-spot="monitor" type="button" aria-label="Monitor spot"><span>Monitor spot</span><b>↑</b></button>
+            <button class="drop-spot spot-keyboard" data-spot="keyboard" type="button" aria-label="Keyboard spot"><span>Keyboard spot</span><b>↑</b></button>
+            <button class="drop-spot spot-mouse" data-spot="mouse" type="button" aria-label="Mouse spot"><span>Mouse spot</span><b>↑</b></button>
+          </div>
+          <div class="find-list" id="find-list" aria-label="Parts to find">
+            <div class="find-item" data-find-item="monitor"><span class="mini-part">▣</span><b>Monitor</b><em>(Find on desk)</em></div>
+            <div class="find-item" data-find-item="keyboard"><span class="mini-part">⌨</span><b>Keyboard</b><em>(Find on desk)</em></div>
+            <div class="find-item" data-find-item="mouse"><span class="mini-part">🖱</span><b>Mouse</b><em>(Find on desk)</em></div>
+          </div>
+          <div class="part-picker" id="part-picker" hidden aria-label="Select a part to place">
+            <button class="part-button" data-select-part="monitor"><span class="part-thumbnail"><svg><use href="#monitor-art"></use></svg></span>Monitor</button>
+            <button class="part-button" data-select-part="keyboard"><span class="part-thumbnail"><svg><use href="#keyboard-art"></use></svg></span>Keyboard</button>
+            <button class="part-button" data-select-part="mouse"><span class="part-thumbnail"><svg><use href="#mouse-art"></use></svg></span>Mouse</button>
+          </div>
+          <p class="game-feedback" id="game-feedback" aria-live="polite"></p>
+        </div>
+        <dialog class="help-dialog" id="help-dialog">
+          <button class="dialog-close" id="close-help" aria-label="Close help">×</button>
+          <span class="help-emoji">💡</span>
+          <h2>How to play</h2>
+          <p>First, tap each computer part on the desk. Then choose a part and tap its matching spot.</p>
+          <button class="primary-button" id="got-it">Got it!</button>
+        </dialog>
+      </section>
+
+      <section class="complete page-view" id="complete" hidden aria-labelledby="complete-title">
+        <div class="confetti" id="confetti" aria-hidden="true"></div>
+        <div class="completion-desk" aria-hidden="true"></div>
+        <article class="completion-card">
+          <div class="success-badge">✓ &nbsp; LAB SUCCESSFULLY COMPLETED!</div>
+          <h1 id="complete-title">You matched the parts!</h1>
+          <p>You are a true Hardware Hero! The computer is ready to go.</p>
+          <div class="result-row">
+            <div class="result time-result"><span>◷</span><div><small>TIME TAKEN</small><strong id="final-time">01:17</strong></div></div>
+            <div class="result score-result"><span>★</span><div><small>SCORE</small><strong id="final-score">95 pts</strong></div></div>
+          </div>
+          <div class="completion-actions">
+            <button class="primary-button" id="play-again">Play again <span aria-hidden="true">↻</span></button>
+            <button class="text-button" data-show-dashboard>Back to labs</button>
+          </div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
